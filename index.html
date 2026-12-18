@@ -3,124 +3,207 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FJWU Hostel App — Anosha Infirad</title>
+  <title>FJWU Hostel Portal — Anosha Infirad</title>
   <style>
-    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #ede9fe; display: flex; justify-content: center; padding: 18px; }
-    .phone {
-      width: 390px;
-      min-height: 760px;
-      background: linear-gradient(180deg, #fdf2f8 0%, #f5f3ff 100%);
-      border-radius: 36px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      border: 8px solid #4c1d95;
-      box-shadow: 0 18px 40px rgba(76, 29, 149, 0.22);
+    :root {
+      --primary: #ec4899;      /* Cute Rose Pink */
+      --secondary: #8b5cf6;    /* Soft Lavender */
+      --bg: #fdf2f8;           /* Blush Background */
+      --card: #ffffff;
+      --text: #3b0764;         /* Deep Plum Text */
+      --muted: #6b7280;
+      --border: #fbcfe8;
     }
-    .top {
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: linear-gradient(135deg, #fdf2f8 0%, #f5f3ff 100%); color: var(--text); min-height: 100vh; }
+    header {
       background: linear-gradient(90deg, #f472b6, #a78bfa);
       color: #fff;
-      padding: 18px 16px;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 4px 14px rgba(167, 139, 250, 0.3);
+    }
+    .brand { font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .user-pill {
+      background: rgba(255,255,255,0.22);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      backdrop-filter: blur(4px);
+    }
+    .layout { display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 64px); }
+    nav {
+      background: rgba(255,255,255,0.85);
+      border-right: 1px solid var(--border);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    nav button {
+      text-align: left;
+      border: none;
+      background: transparent;
+      padding: 11px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 14px;
+      color: #4c1d95;
+      transition: all 0.2s ease;
+    }
+    nav button:hover { background: #fce7f3; transform: translateX(3px); }
+    nav button.active {
+      background: linear-gradient(90deg, #fbcfe8, #ede9fe);
+      color: #9d174d;
       font-weight: 700;
-      font-size: 16px;
+      box-shadow: 0 2px 8px rgba(236, 72, 153, 0.15);
     }
-    .content { padding: 16px; flex: 1; overflow: auto; }
+    main { padding: 24px; }
     .card {
-      background: #fff;
-      border: 1px solid #fbcfe8;
-      border-radius: 16px;
-      padding: 15px;
-      margin-bottom: 12px;
-      box-shadow: 0 6px 16px rgba(244, 114, 182, 0.1);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(244, 114, 182, 0.08);
     }
-    .btn {
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .stat-card { text-align: center; background: linear-gradient(180deg, #fff, #fdf2f8); }
+    .stat-num { font-size: 28px; font-weight: 800; color: var(--primary); margin: 6px 0; }
+    label { font-size: 13px; font-weight: 600; color: #5b21b6; }
+    input, select, textarea {
       width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #e9d5ff;
+      border-radius: 12px;
+      margin: 6px 0 14px;
+      background: #fdfaff;
+      color: var(--text);
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+    button.btn {
       background: linear-gradient(90deg, #ec4899, #8b5cf6);
       color: #fff;
       border: none;
-      padding: 12px;
+      padding: 11px 20px;
       border-radius: 12px;
       font-weight: 600;
       cursor: pointer;
-      margin-top: 8px;
+      box-shadow: 0 4px 12px rgba(236, 72, 153, 0.25);
+      transition: transform 0.15s ease;
     }
-    input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1.5px solid #e9d5ff;
-      border-radius: 10px;
-      margin: 6px 0 10px;
-      background: #fdfaff;
-    }
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      background: #fff;
-      border-top: 1px solid #fbcfe8;
-    }
-    .tabs button {
-      border: none;
-      background: none;
-      padding: 11px 4px;
-      font-size: 11px;
-      cursor: pointer;
-      color: #6b7280;
-    }
-    .tabs button.active { color: #db2777; font-weight: 700; background: #fdf2f8; }
-    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
-    .chip {
-      border: 1px solid #f9a8d4;
-      background: #fff;
-      color: #9d174d;
-      border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    button.btn:hover { transform: translateY(-1px); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border-bottom: 1px solid #fce7f3; padding: 12px 10px; text-align: left; font-size: 14px; }
+    th { color: #7e22ce; font-weight: 700; }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #fce7f3; color: #be185d; }
+    .badge.green { background: #dcfce7; color: #166534; }
+    .badge.purple { background: #ede9fe; color: #6d28d9; }
+    @media(max-width:768px){ .layout{grid-template-columns:1fr;} nav{flex-direction:row; overflow-x:auto;} }
   </style>
 </head>
 <body>
-  <div class="phone">
-    <div class="top" id="hdr">1. Splash</div>
-    <div class="content" id="body"></div>
-    <div class="tabs" id="tabs"></div>
+  <header>
+    <div class="brand">🌸 FJWU Hostel Portal</div>
+    <div class="user-pill" id="userLabel"></div>
+  </header>
+  <div class="layout">
+    <nav id="nav"></nav>
+    <main id="view"></main>
   </div>
   <script>
-    const screens = ["Splash","Login","Home","Rooms","Room Detail","My Room","Complaint","Status","Notices","Profile"];
-    let idx = 0;
-    const d = {
+    const pages = [
+      "🏠 Home","🔐 Login","✨ Dashboard","🛏️ Rooms","💌 Request Room",
+      "🎀 My Room","📝 Submit Complaint","📋 Complaints","📢 Notices","👑 Warden Panel"
+    ];
+    const defaultState = {
       name: "Anosha Infirad",
-      roll: "FA24B1-CS-028",
+      regNo: "FA24B1-CS-028",
       email: "anosha.infirad@fjwu.edu.pk",
+      role: "Student",
       room: "B-204 (Fatima Block)",
-      complaints: [{ id:"C-101", cat:"Wi-Fi", status:"In Progress" }]
+      requests: [{ student: "Anosha Infirad (FA24B1-CS-028)", room: "A-102", status: "Pending" }],
+      complaints: [{ id: "C-101", type: "Wi-Fi", priority: "High", status: "In Progress" }]
     };
-    const hdr = document.getElementById("hdr"), body = document.getElementById("body"), tabs = document.getElementById("tabs");
-    function go(i) { idx = i; render(); }
+    const state = JSON.parse(localStorage.getItem("fjwuHostelState") || JSON.stringify(defaultState));
+    const save = () => localStorage.setItem("fjwuHostelState", JSON.stringify(state));
+    let current = pages[0];
 
-    function render() {
-      hdr.textContent = `🌸 ${idx+1}. ${screens[idx]}`;
-      const mainTabs = [2,3,6,7,9];
-      tabs.innerHTML = mainTabs.map(t => `<button class="${idx===t?'active':''}" onclick="go(${t})">${screens[t].split(' ')[0]}</button>`).join("");
-      const chips = `<div class="chips">${screens.map((s,i)=>`<button class="chip" onclick="go(${i})">${i+1}. ${s}</button>`).join("")}</div>`;
+    const navEl = document.getElementById("nav");
+    const viewEl = document.getElementById("view");
+    document.getElementById("userLabel").textContent = `${state.name} • ${state.regNo} (${state.role})`;
 
-      const views = [
-        `<div class="card"><h3>FJWU Hostel Connect</h3><p>Welcome, <b>${d.name}</b></p><p>${d.roll}<br>${d.email}</p><button class="btn" onclick="go(1)">Get Started ✨</button></div>`,
-        `<div class="card"><h3>Student Login</h3><input value="${d.email}"><input type="password" value="••••••••"><button class="btn" onclick="go(2)">Login 💕</button></div>`,
-        `<div class="card"><h3>Hi, ${d.name} 🌸</h3><p>Room: <b>${d.room}</b></p><p>Active Complaints: <b>${d.complaints.length}</b></p><button class="btn" onclick="go(6)">Lodge Complaint</button></div>`,
-        `<div class="card"><h3>Available Rooms</h3><p><b>A-102</b> — Ayesha Block (Shared)</p><button class="btn" onclick="go(4)">View Details</button></div>`,
-        `<div class="card"><h3>Room A-102</h3><p>2 Beds, Study Desks, Attached Bath, Wi-Fi.</p><button class="btn" onclick="go(5)">Request Allocation 💌</button></div>`,
-        `<div class="card"><h3>My Room</h3><p><b>${d.room}</b></p><p>Allottee: ${d.name} (${d.roll})</p><p>Status: Verified ✓</p></div>`,
-        `<div class="card"><h3>New Complaint</h3><select id="cat"><option>Wi-Fi</option><option>Electricity</option><option>Plumbing</option><option>Mess</option></select><textarea placeholder="Describe your issue..."></textarea><button class="btn" onclick="d.complaints.push({id:'C-'+(102+d.complaints.length),cat:cat.value,status:'Pending'});go(7)">Submit</button></div>`,
-        `<div class="card"><h3>Complaint Status</h3>${d.complaints.map(c=>`<p><b>${c.id}</b> — ${c.cat} (<i>${c.status}</i>)</p>`).join("")}</div>`,
-        `<div class="card"><h3>Notices 🌷</h3><p>Mess menu updated. Quiet hours from 10:30 PM.</p></div>`,
-        `<div class="card"><h3>Profile</h3><p><b>${d.name}</b></p><p>${d.roll}</p><p>${d.email}</p><p>Warden Helpline: Ext. 402</p></div>`
-      ];
-      body.innerHTML = chips + views[idx];
+    function renderNav() {
+      navEl.innerHTML = pages.map((p, i) =>
+        `<button class="${p === current ? 'active' : ''}" onclick="go('${p}')">${p}</button>`
+      ).join("");
     }
-    render();
+    function go(p) { current = p; renderNav(); renderView(); }
+
+    function renderView() {
+      if (current.includes("Home")) {
+        viewEl.innerHTML = `<div class="card">
+          <h2>Welcome, ${state.name}! 🌸</h2>
+          <p>Fatima Jinnah Women University — Hostel Room Allocation & Complaint System</p>
+          <p><b>Reg No:</b> ${state.regNo} &nbsp;|&nbsp; <b>Email:</b> ${state.email}</p>
+          <button class="btn" onclick="go(pages[3])">Explore Available Rooms ✨</button>
+        </div>`;
+      } else if (current.includes("Login")) {
+        viewEl.innerHTML = `<div class="card"><h3>Student / Warden Login</h3>
+          <label>Full Name</label><input id="uName" value="${state.name}">
+          <label>Registration No.</label><input id="uReg" value="${state.regNo}">
+          <label>University Email</label><input id="uEmail" value="${state.email}">
+          <label>Role</label><select id="uRole"><option ${state.role==='Student'?'selected':''}>Student</option><option ${state.role==='Warden'?'selected':''}>Warden</option></select>
+          <button class="btn" onclick="state.name=uName.value;state.regNo=uReg.value;state.email=uEmail.value;state.role=uRole.value;save();location.reload()">Save & Continue 💕</button></div>`;
+      } else if (current.includes("Dashboard")) {
+        viewEl.innerHTML = `<div class="grid">
+          <div class="card stat-card"><small>Assigned Room</small><div class="stat-num" style="font-size:20px;">${state.room}</div></div>
+          <div class="card stat-card"><small>Active Complaints</small><div class="stat-num">${state.complaints.length}</div></div>
+          <div class="card stat-card"><small>Pending Requests</small><div class="stat-num">${state.requests.filter(r=>r.status==='Pending').length}</div></div>
+        </div>
+        <div class="card"><h4>Student Profile</h4><p><b>${state.name}</b> • ${state.regNo} • ${state.email}</p></div>`;
+      } else if (current.includes("Rooms")) {
+        viewEl.innerHTML = `<div class="card"><h3>Available Hostel Rooms</h3><table><tr><th>Room</th><th>Block</th><th>Type</th><th>Status</th></tr>
+          <tr><td>A-102</td><td>Ayesha Block</td><td>Shared (2 Bed)</td><td><span class="badge green">Available</span></td></tr>
+          <tr><td>B-204</td><td>Fatima Block</td><td>Single</td><td><span class="badge purple">Allocated</span></td></tr>
+          <tr><td>C-305</td><td>Zainab Block</td><td>AC Shared</td><td><span class="badge green">Available</span></td></tr></table></div>`;
+      } else if (current.includes("Request Room")) {
+        viewEl.innerHTML = `<div class="card"><h3>Request Room Allocation</h3>
+          <label>Student</label><input value="${state.name} (${state.regNo})" readonly>
+          <label>Preferred Room</label><input id="reqRoom" placeholder="e.g. A-102 or C-305">
+          <button class="btn" onclick="state.requests.push({student:state.name+' ('+state.regNo+')',room:reqRoom.value||'A-102',status:'Pending'});save();go(pages[9])">Submit Request 💌</button></div>`;
+      } else if (current.includes("My Room")) {
+        viewEl.innerHTML = `<div class="card"><h3>My Room — ${state.room}</h3>
+          <p><b>Allottee:</b> ${state.name} (${state.regNo})</p>
+          <p><b>Email:</b> ${state.email}</p>
+          <p><b>Inventory Checklist:</b> Bed, Study Table, Chair, Wardrobe, Ceiling Fan — <span class="badge green">Verified ✓</span></p></div>`;
+      } else if (current.includes("Submit Complaint")) {
+        viewEl.innerHTML = `<div class="card"><h3>Lodge a Complaint</h3>
+          <label>Category</label><select id="cType"><option>Wi-Fi</option><option>Electricity</option><option>Plumbing</option><option>Mess</option><option>Cleaning</option></select>
+          <label>Priority</label><select id="cPrio"><option>Low</option><option>Medium</option><option>High</option></select>
+          <label>Details</label><textarea id="cDesc" placeholder="Write your issue clearly..."></textarea>
+          <button class="btn" onclick="state.complaints.push({id:'C-'+(102+state.complaints.length),type:cType.value,priority:cPrio.value,status:'Pending'});save();go(pages[7])">Submit Complaint</button></div>`;
+      } else if (current.includes("Complaints")) {
+        viewEl.innerHTML = `<div class="card"><h3>Complaint History</h3><table><tr><th>ID</th><th>Category</th><th>Priority</th><th>Status</th></tr>
+          ${state.complaints.map(c=>`<tr><td>${c.id}</td><td>${c.type}</td><td>${c.priority}</td><td><span class="badge">${c.status}</span></td></tr>`).join("")}</table></div>`;
+      } else if (current.includes("Notices")) {
+        viewEl.innerHTML = `<div class="card"><h3>Hostel Notices & Mess Menu 🌷</h3>
+          <p>• <b>Quiet Hours:</b> 10:30 PM – 6:30 AM</p>
+          <p>• <b>Mess Highlight:</b> Friday Special — Chicken Biryani & Raita</p>
+          <p>• <b>Contact:</b> hostel.office@fjwu.edu.pk</p></div>`;
+      } else {
+        viewEl.innerHTML = `<div class="card"><h3>Warden Admin Panel 👑</h3><table><tr><th>Student</th><th>Room</th><th>Status</th><th>Action</th></tr>
+          ${state.requests.map((r,idx)=>`<tr><td>${r.student}</td><td>${r.room}</td><td><span class="badge ${r.status==='Approved'?'green':''}">${r.status}</span></td><td><button class="btn" style="padding:6px 12px;font-size:12px;" onclick="state.requests[${idx}].status='Approved';save();renderView()">Approve</button></td></tr>`).join("")}</table></div>`;
+      }
+    }
+    renderNav(); renderView();
   </script>
 </body>
 </html>
